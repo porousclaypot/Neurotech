@@ -1,81 +1,73 @@
-# Independent Neurotechnology & VR Engineering Portfolio
-## From Offline EEG Decoding to a Closed-Loop BCI–VR Prototype
+# Neurotechnology & VR Engineering Portfolio
+### Offline EEG Decoding → Closed-Loop BCI–VR Prototype
 
-### Overview
-This 24-week independent engineering project documents the end-to-end development of a Brain–Computer Interface (BCI) and Virtual Reality (VR) system. Starting with public neurophysiological datasets and progressing to a consumer EEG headset, the project bridges **digital signal processing, machine learning, and real-time 3D interaction** to decode human brain activity and control a VR environment in a closed loop.
-
-The work prioritizes reproducible pipelines, honest empirical evaluation, and documented limitations—demonstrating applied mathematics and systems integration without requiring laboratory-grade equipment.
+**Overview:** An independent engineering portfolio spanning **12 core projects across 3 milestones**. The work progresses from offline EEG signal decoding on public datasets to a real-time Brain–Computer Interface (BCI) controlling a Virtual Reality (VR) environment using a consumer EEG headset.
 
 ---
 
-## Core Engineering Principles
-
-- **Offline to Real-Time Progression:** Establish statistically validated decoding pipelines on public datasets before transitioning to live hardware streaming and low-latency VR control.
-- **Just-in-Time Theory:** Apply linear algebra, probability, spectral analysis, and spatial filtering directly to working pipelines.
-- **Empirical Gating:** Select the final BCI paradigm (motor imagery, SSVEP, or blink/attention control) based on measured online reliability rather than assumption.
-- **Honest Documentation:** Report accuracy, latency, calibration procedures, and failure modes transparently.
+## Engineering Principles
+- **Offline-First Validation:** Prove decoding pipelines statistically on public datasets before live hardware integration.
+- **Math-First Implementation:** Apply linear algebra, probability, and spatial/spectral filtering directly in code.
+- **Evidence-Gated Design:** Choose the final control paradigm (motor imagery, SSVEP, or blink/attention) based on measured online reliability.
+- **Reproducibility:** Document calibration, accuracy, latency, and failure modes honestly.
 
 ---
 
-## System Architecture & Milestones
+## Project Breakdown
 
-### Milestone 1 — Offline EEG Decoding Foundation *(Weeks 1–8)*
-**Objective:** Build a reproducible EEG signal-processing and classification pipeline on public data, paired with a baseline VR environment.
-- **EEG Signal Processing:** Load public PhysioNet recordings, compute power spectral density (PSD), separate alpha/beta bands, and inspect/remove eye-blink artifacts.
-- **Motor Imagery Classifier:** Implement Common Spatial Patterns (CSP) with Linear Discriminant Analysis (LDA) using MNE-Python and scikit-learn; validate via cross-validation and held-out trials.
-- **Unity Baseline Scene:** Build a scripted 3D room with keyboard navigation as the integration target for live BCI input.
-- **Stretch Goal:** Implement CSP from scratch in NumPy and verify numerically against MNE.
-- **Acceptance Criteria:** End-to-end pipeline runs from raw data to classification; above-chance accuracy on held-out trials for one subject/two classes; reproducible from README.
+### Milestone 1 — Offline EEG Decoding
+*Foundational signal processing, classification, and VR environment.*
 
-### Milestone 2 — Real-Time BCI → VR Bridge *(Weeks 9–16)*
-**Objective:** Stream live EEG from a consumer headset and drive a VR object in real time.
-- **Live Acquisition:** Stream from Muse or OpenBCI via LSL/BrainFlow; maintain stable recording and logging.
-- **Real-Time State Index:** Compute sliding-window band power to calibrate and smooth "rest" vs. "focus" states.
-- **BCI → Unity Integration:** Transmit decoded state metrics to Unity to modulate object size, speed, or brightness at ≥1 Hz.
-- **Latency Characterization:** Measure and report end-to-end acquisition-to-render latency.
-- **Stretch Goals:** Full latency breakdown (acquisition, processing, communication, rendering) and a binary blink detector.
-- **Acceptance Criteria:** Stable ≥5-minute live stream; visible VR response to decoded state; documented calibration and latency estimates.
+| # | Project | Deliverable / Scope |
+| :--- | :--- | :--- |
+| **1.1** | EEG Signal Processing Notebook | Load public EEG data; compute PSD; isolate alpha/beta bands; inspect blink artifacts |
+| **1.2** | Public Motor Imagery Classifier | Two-class CSP + LDA classifier validated via cross-validation |
+| **1.3** | Unity Baseline Scene | Keyboard-controlled VR room ready for BCI input |
+| *1.4* | *CSP From Scratch (Stretch)* | *NumPy implementation of Common Spatial Patterns verified against MNE* |
 
-### Milestone 3 — Closed-Loop BCI → VR Prototype *(Weeks 17–24)*
-**Objective:** Collect subject-specific EEG data and demonstrate a closed-loop VR interaction evaluated against pre-defined reliability thresholds.
-- **Paradigm Selection Gate (Week 17):** Select the control paradigm based on measured signal quality:
-  - *Motor Imagery* if online held-out accuracy ≥60%.
-  - *SSVEP* if frequency tagging yields a clearer response.
-  - *Blink/Attention Control* as a reliable fallback.
-- **Subject-Specific Classifier:** Design visual-cue trials, collect personal EEG data, extract features, and calibrate an online decision rule.
-- **Closed-Loop VR Action:** Map decoded intent to cursor movement or avatar actions in Unity.
-- **Evaluation & Release:** Quantify online accuracy (target ≥70% over 20 trials or statistically above chance), response latency, usability, and failure modes.
-- **Acceptance Criteria:** Working closed-loop prototype, anonymized dataset/preprocessing scripts, technical report, and reproducible GitHub release.
+**Milestone 1 Gate:** End-to-end pipeline runs; above-chance accuracy on held-out trials (1 subject, 2 classes); Unity scene functional.
+
+---
+
+### Milestone 2 — Real-Time BCI → VR Bridge
+*Live acquisition, real-time state decoding, and Unity communication.*
+
+| # | Project | Deliverable / Scope |
+| :--- | :--- | :--- |
+| **2.1** | Live EEG Stream | Stable acquisition and logging via LSL/BrainFlow (Muse/OpenBCI) |
+| **2.2** | Real-Time State Index | Sliding-window alpha/beta band power calibrated to rest vs. focus |
+| **2.3** | BCI → Unity Bridge | Decoded state modulates a VR object (size/speed/brightness) at ≥1 Hz |
+| **2.4** | Basic Latency Estimate | End-to-end acquisition-to-render latency measurement |
+
+**Milestone 2 Gate:** Stable ≥5-minute live stream; visible VR response; documented calibration and latency.
+
+---
+
+### Milestone 3 — Closed-Loop BCI → VR Prototype
+*Subject-specific decoding and closed-loop system evaluation.*
+
+| # | Project | Deliverable / Scope |
+| :--- | :--- | :--- |
+| **3.1** | Subject Dataset | Cued trials collected for the selected paradigm |
+| **3.2** | Subject-Specific Classifier | Calibrated online decoder with decision threshold |
+| **3.3** | Closed-Loop VR Integration | Decoded brain state controls a VR cursor or avatar action |
+| **3.4** | System Evaluation | Online accuracy, latency, usability, and failure-mode analysis |
+| **3.5** | Final Portfolio Package | Technical report, demo video, poster, and tagged GitHub release |
+
+**Final Gate:** Closed-loop prototype meets reliability threshold (≥70% over 20 discrete trials or statistically above chance); reproducible from README.
 
 ---
 
 ## Final Deliverables
+- 3 GitHub repositories with clean code and documentation
+- 3 demo videos
+- 1 final technical report and presentation/poster
+- Anonymized dataset, preprocessing scripts, and release package
 
-| Deliverable | Description |
-| :--- | :--- |
-| **Offline Decoding Pipeline** | Reproducible EEG spectral/CSP classification notebooks on public datasets. |
-| **Real-Time BCI–VR Bridge** | Live EEG stream mapped to Unity parameters with measured latency. |
-| **Closed-Loop Prototype** | Subject-specific decoder controlling a VR action with empirical evaluation. |
-| **Public Portfolio** | 3 GitHub repositories, 3 demo videos, 1 final technical report, and a presentation/poster. |
-| **Technical Reflection** | Documented limitations, ethics, and proposed next steps. |
+## Tech Stack
+- **Signal & ML:** Python, NumPy, SciPy, MNE-Python, scikit-learn
+- **Real-Time & VR:** BrainFlow, Lab Streaming Layer (LSL), Unity (C#)
+- **Hardware:** Consumer EEG headset (Muse 2/S or OpenBCI Ganglion)
 
----
-
-## Technical Stack & References
-
-- **Signal Processing & ML:** Python, NumPy, SciPy, MNE-Python, scikit-learn, BrainFlow, Lab Streaming Layer (LSL).
-- **VR & Real-Time Interaction:** Unity (C#), socket/LSL networking.
-- **Hardware:** Consumer EEG headset (Muse 2/S or OpenBCI Ganglion), offline first.
-- **Core Theory:**
-  - Linear algebra & signal processing: 3Blue1Brown, MIT 18.065.
-  - Probability: MIT 6.041.
-  - BCI & EEG fundamentals: NeuroTechX Primer, MNE tutorials, Rao (*Brain–Computer Interfacing*).
-
----
-
-## Ethics, Safety & Data Governance
-
-- **Educational Prototype Only:** This project does not make medical claims or perform diagnosis.
-- **Consent & Privacy:** Personal EEG data is anonymized prior to analysis or release; raw personal recordings are not published without consent.
-- **Hardware Safety:** Follow manufacturer safety instructions and stop sessions if discomfort occurs.
-- **Attribution:** All public datasets and open-source tools are cited.
+## Data & Ethics
+Educational prototype only—no diagnostic or medical claims. Personal EEG data is anonymized and collected with consent. All public datasets and open-source tools are cited.
